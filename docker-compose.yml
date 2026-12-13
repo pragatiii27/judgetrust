@@ -1,0 +1,21 @@
+# docker compose up -d     then open http://localhost:8000
+# Ollama runs on your machine as usual; the container reaches it through host.docker.internal.
+services:
+  judgetrust:
+    build: .
+    image: judgetrust:latest
+    ports:
+      - "127.0.0.1:8000:8000"   # only this computer can reach it; see docs before exposing it
+    volumes:
+      - judgetrust-data:/data
+    environment:
+      JT_OLLAMA_URL: http://host.docker.internal:11434
+      # Behind https (a reverse proxy), also set:
+      # JT_COOKIE_SECURE: "true"
+      # JT_CORS_ORIGINS: '["https://judgetrust.example.com"]'
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux; harmless elsewhere
+    restart: unless-stopped
+
+volumes:
+  judgetrust-data:

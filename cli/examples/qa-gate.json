@@ -1,0 +1,18 @@
+{
+  "name": "Nightly QA check",
+  "description": "Runs the question-answering set against the current model and fails CI if quality drops.",
+  "tags": ["ci", "nightly"],
+  "target_model": "qwen3-vl:4b",
+  "judge_model": "qwen3-vl:4b",
+  "dataset": "Sample · Question answering",
+  "criteria": ["correctness"],
+  "max_cases": 20,
+  "execution": { "max_retries": 1, "timeout_s": 180 },
+  "gate": {
+    "min_pass_rate": 0.7,
+    "max_drop": 0.05,
+    "min_cases": 10,
+    "max_undecided": 0.2
+  },
+  "baseline_on_pass": false
+}

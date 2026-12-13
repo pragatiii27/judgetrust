@@ -1,0 +1,20 @@
+{
+  "description": "Everyone said pass every time. High agreement, but nothing about catching failures can be known.",
+  "confusion": {"tp": 0, "fp": 0, "fn": 0, "tn": 25},
+  "working": [
+    "agreement = 25/25 = 1",
+    "precision: judge never said fail -> 0/0 -> undefined (null)",
+    "recall, false pass rate: human never said fail -> 0/0 -> undefined (null)",
+    "specificity = 25/25; npv = 25/25; false fail rate = 0/25; f1: 0/0 -> undefined",
+    "pe = 0*0 + 1*1 = 1 -> kappa undefined (null); pabak = 2*1 - 1 = 1",
+    "prevalence index = (0-25)/25 = -1; bias index = 0",
+    "McNemar: no discordant pairs -> undefined",
+    "evidence: smaller class 0 < 5 -> insufficient"
+  ],
+  "expected": {
+    "agreement": 1.0, "precision": null, "recall": null, "specificity": 1.0, "npv": 1.0,
+    "false_pass_rate": null, "false_fail_rate": 0.0, "f1": null,
+    "kappa": null, "pabak": 1.0, "prevalence_index": -1.0, "bias_index": 0.0,
+    "mcnemar_p": null, "direction": "balanced", "evidence": "insufficient"
+  }
+}

@@ -1,0 +1,59 @@
+[project]
+name = "judgetrust-backend"
+version = "2.3.0"
+description = "JudgeTrust backend: LLM evaluation and judge reliability platform"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "email-validator>=2.1",
+  "argon2-cffi>=23.1",
+  "httpx>=0.27",
+  "python-multipart>=0.0.9",
+  "psutil>=5.9",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "statsmodels>=0.14"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ollama: needs a running Ollama server (skipped if unavailable)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long prompt/rubric/sample strings read better unwrapped.
+"app/datasets/samples.py" = ["E501"]
+"app/evaluation/*.py" = ["E501"]
+"app/datasets/parsing.py" = ["E501"]
+"app/jobs/runner.py" = ["E501"]
+"app/services/*.py" = ["E501"]
+"app/security/*.py" = ["E501"]
+"app/adaptive/*.py" = ["E501"]
+"app/reports/*.py" = ["E501"]
+"app/api/routes/*.py" = ["E501"]
+"app/stats/agreement.py" = ["E501"]
+"tests/*.py" = ["E501"]
+"alembic/versions/*.py" = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency markers are meant to be used as defaults.
+extend-immutable-calls = ["fastapi.File", "fastapi.Form", "fastapi.Query", "fastapi.Depends"]

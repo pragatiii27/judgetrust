@@ -1,0 +1,17 @@
+{
+  "description": "Agreement no better than chance: kappa exactly 0 even though half the verdicts match.",
+  "confusion": {"tp": 5, "fp": 5, "fn": 5, "tn": 5},
+  "working": [
+    "agreement = 10/20; precision = 5/10; recall = 5/10; specificity = 5/10; npv = 5/10",
+    "false pass rate = 5/10; false fail rate = 5/10; f1 = 10/20",
+    "pe = 0.5*0.5 + 0.5*0.5 = 0.5 = po -> kappa = 0; pabak = 0",
+    "prevalence index = 0; bias index = 0; McNemar b=5 c=5 -> 2*P(X<=5|10) capped at 1.0",
+    "evidence: n=20, smaller class 10 -> limited (n < 50)"
+  ],
+  "expected": {
+    "agreement": 0.5, "precision": 0.5, "recall": 0.5, "specificity": 0.5, "npv": 0.5,
+    "false_pass_rate": 0.5, "false_fail_rate": 0.5, "f1": 0.5,
+    "kappa": 0.0, "pabak": 0.0, "prevalence_index": 0.0, "bias_index": 0.0,
+    "mcnemar_p": 1.0, "direction": "balanced", "evidence": "limited"
+  }
+}

@@ -1,0 +1,26 @@
+# Example: gate a model change on JudgeTrust in your own repository.
+# Needs a runner that can reach your JudgeTrust server and its Ollama (a self-hosted runner on the
+# same machine is the simple way: GitHub's hosted runners can't see your local PC).
+# Add the token as a repository secret named JUDGETRUST_TOKEN.
+name: Model quality gate
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["prompts/**", "models/**"]
+
+jobs:
+  judgetrust:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the evaluation and apply the gate
+        env:
+          JUDGETRUST_URL: http://127.0.0.1:8000
+          JUDGETRUST_TOKEN: ${{ secrets.JUDGETRUST_TOKEN }}
+        run: python path/to/judgetrust.py eval judgetrust.json -o judgetrust-report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judgetrust-report
+          path: judgetrust-report.html

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General knowledge Q&amp;A: correctness and relevance · run #1</title>
+<style>
+:root{--fg:#16161d;--muted:#5d5d6e;--line:#e4e4ec;--soft:#f6f6fa;--accent:#5b4be0;--ok:#17603c;--bad:#a02e3e;--warn:#86400e}
+*{box-sizing:border-box}
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:880px;margin:0 auto;padding:40px 24px 80px;color:var(--fg)}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:8px}
+.brand{margin:0;color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.02em}
+h1{font-size:30px;line-height:1.2;margin:6px 0 0;font-weight:600}
+h2{font-size:20px;margin:40px 0 8px;padding-top:8px} h3{font-size:16px;margin:0 0 8px}
+p{margin:8px 0} .lead{color:var(--muted);margin-top:0}
+a{color:var(--accent)}
+.toc{background:var(--soft);border-radius:12px;padding:12px 18px;margin:20px 0;font-size:14px}
+.toc ol{margin:6px 0 0;padding-left:20px;columns:2}
+.summary{background:#f1efff;border:1px solid #d9d3ff;border-radius:14px;padding:6px 20px 10px;margin:20px 0}
+.summary h2.plain{margin:12px 0 4px;font-size:18px} .summary li{margin:6px 0}
+.claims{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.claims>div{border:1px solid var(--line);border-radius:12px;padding:12px 16px} .claims .not{background:var(--soft)}
+.claims ul{margin:0;padding-left:18px;font-size:14px} .claims li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top} th{background:var(--soft);font-weight:600}
+.note{background:#fff8e6;border-left:3px solid #e0a400;padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px}
+.meter{margin:14px 0} .meter .top{display:flex;justify-content:space-between;font-size:14px} .meter .top b{font-size:22px}
+.meter svg{width:100%;height:22px;display:block;margin-top:4px} .meter .sub{font-size:13px;color:var(--muted)}
+.case{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;page-break-inside:avoid}
+.case .label{margin:10px 0 2px;font-size:12px;color:var(--muted);font-weight:600}
+.case .text{background:var(--soft);border-radius:8px;padding:8px 10px;white-space:pre-wrap;font-size:14px;max-height:none}
+.verdicts{list-style:none;padding:0;margin:10px 0 0} .verdicts li{margin:6px 0;font-size:14px} .why{color:var(--muted)}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;text-transform:capitalize;background:var(--soft);color:var(--muted);vertical-align:1px}
+.pill.pass{background:#e3f4ea;color:var(--ok)} .pill.fail{background:#fbe5e8;color:var(--bad)} .pill.indeterminate,.pill.error{background:#fdf0e2;color:var(--warn)}
+.terms dt{font-weight:600;margin-top:10px} .terms dd{margin:2px 0 0;color:var(--muted)}
+@media (max-width:640px){.claims{grid-template-columns:1fr} .toc ol{columns:1}}
+@page{size:A4;margin:16mm 14mm 18mm}
+@page{@bottom-left{content:"General knowledge Q\000026 A\00003a  correctness and relevance \0000b7  run \000023 1";font:9pt system-ui,sans-serif;color:#5d5d6e}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font:9pt system-ui,sans-serif;color:#5d5d6e}}
+@media print{
+  body{padding:0;max-width:none;font-size:11pt} a{color:inherit;text-decoration:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1{font-size:22pt} h2,h2+.lead,h3{break-after:avoid;page-break-after:avoid} h2{font-size:15pt}
+  .toc ol{columns:2} tr,.meter,.claims>div,.summary,.note{break-inside:avoid;page-break-inside:avoid}
+  thead{display:table-header-group} .case .text{max-height:none}
+}
+</style></head><body>
+<header><p class="brand">JudgeTrust report</p><h1>General knowledge Q&amp;A: correctness and relevance · run #1</h1></header>
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><ol><li><a href="#s0">About this run</a></li><li><a href="#s1">What this report claims</a></li><li><a href="#s2">Results</a></li><li><a href="#s3">Results by criterion</a></li><li><a href="#s4">Example cases</a></li><li><a href="#s5">All failed cases (first 1)</a></li><li><a href="#s6">Is the judge trustworthy?</a></li><li><a href="#s7">Performance</a></li><li><a href="#s8">Configuration (frozen for this run)</a></li><li><a href="#s9">Limitations</a></li><li><a href="#s10">How to read this report</a></li></ol></nav>
+<p>Evaluation report, generated 2026-12-13 15:36 UTC from the saved results. Run status: completed.</p>
+<section class="summary"><h2 class="plain">In plain words</h2><ul><li>qwen3-vl:4b answered 5 questions from “Sample · Question answering”. qwen3-vl:4b graded each answer for correctness and relevance.</li><li>3 of 4 graded answers passed every criterion (75%). With only 4 answers, the true pass rate could be anywhere from 30% to 95%.</li><li>The weakest criterion was correctness: 3 of 4 passed.</li><li>Nobody has checked qwen3-vl:4b&#x27;s grades against a person yet, so how often the judge is wrong is unknown. Treat these results as the judge&#x27;s opinion.</li><li>1 answer(s) got no usable verdict (the judge&#x27;s reply couldn&#x27;t be read, or a model call failed). They are left out of the rates, never counted as passes.</li><li>The same model answered and graded, so it judged itself. That can make scores look better.</li><li>Next step: label 20 or more of these cases blind in the Judge Reliability Lab.</li></ul></section>
+<h2 id="s0">About this run</h2>
+<p>qwen3-vl:4b answers general-knowledge questions that each have a known correct answer. qwen3-vl:4b then grades every answer on two criteria: correctness (does it match the reference answer?) and relevance (does it address the question?). Open Test cases to read each answer with the judge&#x27;s reasoning. To find out whether the judge can be trusted, label some of these cases yourself in the Judge Reliability Lab. Note: the same model answers and grades here, so it is judging itself; install a second model for a more independent judge.</p>
+<h2 id="s1">What this report claims</h2>
+<div class="claims"><div><h3>What this report shows</h3><ul><li>How qwen3-vl:4b did on these 5 questions, graded by qwen3-vl:4b, with the exact settings listed at the end.</li><li>How uncertain each rate is, given the number of cases (the 95% intervals).</li><li>Which answers failed, and the reason the judge gave.</li></ul></div><div class="not"><h3>What it does not show</h3><ul><li>How good the model is in general, on other questions or tasks.</li><li>That the judge&#x27;s grades are correct: it hasn&#x27;t been checked yet.</li><li>Which of two models is better. That needs a comparison on the same questions.</li><li>How fast the model is on other hardware.</li></ul></div></div>
+<h2 id="s2">Results</h2>
+<p class="lead">A case passes only if it passes every criterion. The bar shows the pass rate and its 95% interval.</p>
+<div class="meter"><div class="top"><span>Case pass rate</span><b>75.0%</b></div><svg role="img" aria-label="Case pass rate: 75.0%"><rect x="0" y="9" width="100%" height="4" rx="2" fill="#e4e4ec"/><rect x="30.06%" y="7" width="65.38%" height="8" rx="4" fill="#5b4be0" fill-opacity=".28"/><circle cx="75.00%" cy="11" r="6" fill="#5b4be0"/></svg><p class="sub">95% interval 30.1%–95.4%. Based on 4 decided cases.</p></div>
+<table><tbody><tr><td>Target model (answers)</td><td>qwen3-vl:4b</td></tr><tr><td>Judge model (grades)</td><td>qwen3-vl:4b</td></tr><tr><td>Dataset</td><td>Sample · Question answering</td></tr><tr><td>Cases</td><td>5 total: 3 pass, 1 fail, 0 indeterminate, 1 error, 0 skipped, 0 pending</td></tr></tbody></table>
+<p class="note">Indeterminate and errored cases are left out of every rate, never counted as passes. If many cases are undecided, the rate describes fewer answers than it seems.</p>
+<h2 id="s3">Results by criterion</h2>
+<p class="lead">Each criterion is a separate question the judge answers about every response.</p>
+<table><thead><tr><th>Criterion</th><th>What it checks</th><th>Pass</th><th>Fail</th><th>Undecided</th><th>Pass rate</th><th>95% CI</th></tr></thead><tbody><tr><td>Correctness</td><td>Does the response give the same answer as the reference answer?</td><td>3</td><td>1</td><td>0</td><td>75.0%</td><td>30.1%–95.4%</td></tr><tr><td>Relevance</td><td>Does the response address the question that was asked?</td><td>4</td><td>0</td><td>0</td><td>100.0%</td><td>51.0%–100.0%</td></tr></tbody></table>
+<h2 id="s4">Example cases</h2>
+<p class="lead">Real questions and answers from this run, with the judge&#x27;s own reasons. Failures come first. Read a few: they show what a pass and a fail actually mean for this data, and whether you agree.</p>
+<article class="case"><h3>Case 3 <span class="pill fail">fail</span></h3><p class="label">Question</p><div class="text">What is 15% of 80?</div><p class="label">Reference answer</p><div class="text">12</div><p class="label">Model&#x27;s answer</p><div class="text">To find **15% of 80**, we can follow these steps:
+
+---
+
+### Step 1: Understand the meaning of percentage
+- **15%** means **15 per 100**, or **15/100**.
+- So, to</div><ul class="verdicts"><li><span class="pill fail">fail</span> <strong>Correctness</strong><br><span class="why">“The AI response provides incomplete steps without stating the final answer, contradicting the requirement to deliver the correct numerical result (12) as per the reference answer.”</span></li><li><span class="pill pass">pass</span> <strong>Relevance</strong><br><span class="why">“The response directly addresses the user&#x27;s request by explaining the steps to calculate 15% of 80, which is the core of the query.”</span></li></ul></article>
+<article class="case"><h3>Case 1 <span class="pill pass">pass</span></h3><p class="label">Question</p><div class="text">What is the chemical symbol for sodium?</div><p class="label">Reference answer</p><div class="text">Na</div><p class="label">Model&#x27;s answer</p><div class="text">The chemical symbol for **sodium** is **Na**.
+
+### Key Details:
+- **Origin**: It comes from the **Latin name** for sodium, *&quot;natrium&quot;* (used historically before the element was isolated in its pure form).
+- **Atomic Number**: 11 (meaning it has 11 protons in its nucleus).
+- **Group**: Alkali metal (Group 1 of the periodic table).
+- **Common Compound**: Sodium is a key component of **table salt (NaCl)**, which is essential for human health.
+
+### Why &quot;Na&quot;?
+- The symbol **Na** is derived directly from the Latin word *&quot;natrium&quot;*, which was used in ancient times to describe the element. This naming convention is common for many elements (e.g., &quot;silver&quot; → Ag from *argentum*).
+
+This symbol is univ…</div><ul class="verdicts"><li><span class="pill pass">pass</span> <strong>Correctness</strong><br><span class="why">“The AI&#x27;s final answer explicitly states the chemical symbol for sodium is &quot;Na&quot;, which matches the reference answer exactly in meaning and formatting. Additional details about the Latin origin and atomic number are correct but irrelevant to the core correctness criterion.”</span></li><li><span class="pill pass">pass</span> <strong>Relevance</strong><br><span class="why">“The response directly provides the correct symbol &#x27;Na&#x27; for sodium as requested, with supplementary details that do not divert from the core question.”</span></li></ul></article>
+<article class="case"><h3>Case 4 <span class="pill pass">pass</span></h3><p class="label">Question</p><div class="text">Which planet in our solar system is closest to the Sun?</div><p class="label">Reference answer</p><div class="text">Mercury</div><p class="label">Model&#x27;s answer</p><div class="text">The planet **closest to the Sun in our solar system is Mercury**.
+
+Here&#x27;s a quick breakdown for</div><ul class="verdicts"><li><span class="pill pass">pass</span> <strong>Correctness</strong><br><span class="why">“The AI response correctly identifies Mercury as the closest planet to the Sun, matching the reference answer in meaning and accuracy.”</span></li><li><span class="pill pass">pass</span> <strong>Relevance</strong><br><span class="why">“The response directly states that Mercury is the closest planet to the Sun, matching the user&#x27;s request without introducing unrelated content.”</span></li></ul></article>
+<h2 id="s5">All failed cases (first 1)</h2>
+<p class="lead">Every case that failed, with the criteria it failed on. Open the run in JudgeTrust to see each one.</p>
+<table><thead><tr><th>#</th><th>Prompt</th><th>Failed on</th></tr></thead><tbody><tr><td>3</td><td>What is 15% of 80?</td><td>Correctness</td></tr></tbody></table>
+<h2 id="s6">Is the judge trustworthy?</h2>
+<p class="lead">Every grade above came from a model. This section says whether anyone has checked that model against a person, and if so, how often it was wrong.</p>
+<p>qwen3-vl:4b&#x27;s verdicts have not been checked against blind human labels yet. Until they are, read every pass rate in this report as the judge&#x27;s opinion, not a fact. To check it, open the Judge Reliability Lab and label at least 20 cases without looking at the judge&#x27;s verdict.</p>
+<h2 id="s7">Performance</h2>
+<p class="lead">How long the models took on this machine. Useful for planning bigger runs, not for judging quality.</p>
+<table><thead><tr><th></th><th>Calls</th><th>Median latency</th><th>p95 latency</th><th>Tokens/s</th></tr></thead><tbody><tr><td>Target</td><td>5</td><td>10.2 s</td><td>10.3 s</td><td>50.7</td></tr><tr><td>Judge</td><td>10</td><td>9.1 s</td><td>11.4 s</td><td>45.8</td></tr></tbody></table>
+<p>Judge output: 6 parsed first time, 2 fixed by the repair prompt, 0 unparseable, 0 failed calls. Failed model calls overall: 0.</p>
+<h2 id="s8">Configuration (frozen for this run)</h2>
+<p class="lead">Everything needed to repeat this run. JudgeTrust saved it when the run started, so it can&#x27;t drift.</p>
+<table><tbody><tr><td>Target</td><td>qwen3-vl:4b · digest 1343d82ebee38e26a4d · 4.4B · Q4_K_M</td></tr><tr><td>Judge</td><td>qwen3-vl:4b · digest 1343d82ebee38e26a4d</td></tr><tr><td>Dataset</td><td>Sample · Question answering v1 · 10 rows · sha256 889a0ef929f1b5fd…</td></tr><tr><td>Criteria</td><td>Correctness, Relevance</td></tr><tr><td>Target settings</td><td>temperature 0.7, max tokens 512, seed none, thinking off, context default</td></tr><tr><td>Judge settings</td><td>temperature 0.0, max tokens 512, thinking off, prompt template judge-v1</td></tr><tr><td>Ollama</td><td>0.40.22</td></tr><tr><td>Config hash</td><td>4a68ad3abb4cda04</td></tr></tbody></table>
+<h2 id="s9">Limitations</h2>
+<p class="lead">What could make these numbers misleading for this particular run.</p>
+<ul><li>Verdicts come from an automated LLM judge that has not been checked against human labels. Label a sample in the Judge Reliability Lab to measure how often it is wrong.</li><li>Only 4 decided cases. The pass-rate interval is wide; small differences mean little.</li><li>1 cases had no usable verdict and are excluded from rates.</li><li>The model judged its own answers, which can inflate scores.</li><li>Answers were sampled (temperature &gt; 0, no seed); a rerun can give different results.</li><li>The built-in sample datasets are tiny and illustrative, not a benchmark.</li><li>Self-reported judge confidence is not a calibrated probability and is not used in these results.</li><li>Exact reproduction isn&#x27;t guaranteed: CPU floating-point differences and Ollama version changes can shift outputs, even with the same seed and model digest.</li></ul>
+<h2 id="s10">How to read this report</h2>
+<dl class="terms"><dt>Decided case</dt><dd>A case that got a clear pass or fail. Cases with no usable verdict are left out of every rate.</dd><dt>Pass rate</dt><dd>Decided cases that passed, divided by all decided cases.</dd><dt>95% interval (CI)</dt><dd>The range the true rate is likely in, given how few cases there were. Fewer cases means a wider range. If two models&#x27; ranges overlap a lot, the data can&#x27;t tell them apart.</dd><dt>n</dt><dd>How many cases a number is based on. Always check it: 4 out of 5 is not the same evidence as 80 out of 100.</dd><dt>Judge</dt><dd>The model that grades the answers. It is a model too, so it can be wrong.</dd><dt>Indeterminate</dt><dd>The judge replied, but its verdict couldn&#x27;t be read even after asking it to fix its reply.</dd><dt>Error</dt><dd>A model call failed (for example Ollama stopped or timed out). No verdict, not counted.</dd><dt>Blind human label</dt><dd>Your own pass or fail for a case, given before you see the judge&#x27;s verdict.</dd><dt>False pass</dt><dd>The judge passed an answer that you, the human, failed. The most costly mistake.</dd><dt>False fail</dt><dd>The judge failed an answer that you passed.</dd><dt>Agreement</dt><dd>How often the judge&#x27;s verdict matched yours.</dd><dt>Cohen&#x27;s kappa</dt><dd>Agreement after removing what you&#x27;d get by chance. 0 means no better than chance, 1 means perfect. Shown only when it can be computed.</dd><dt>Evidence: insufficient, limited, adequate</dt><dd>How many human labels back the judge&#x27;s numbers: under 20 (or under 5 of either verdict) is insufficient, under 50 is limited.</dd></dl>
+</body></html>

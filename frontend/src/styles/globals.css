@@ -1,0 +1,257 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Base palette: "gold on black".
+   Warm black, a single gold light, violet only for focus and links.
+   Text colours are checked for WCAG AA (4.5:1) on every surface and on 15% tints
+   (see tests/contrast.test.ts). Light is the base; .dark overrides. */
+:root {
+  --bg: #f5f3ef;
+  --surface: #ffffff;
+  --surface-2: #ede9e2;
+  --border: #dcd5c9;
+  --fg: #1c1712;
+  --fg-muted: #635a4e;
+  /* Gold fill carries dark text in both themes. Gold as text needs a deeper shade on light. */
+  --accent: #d9a441;
+  --accent-text: #744b04;
+  --accent-fg: #1a1206;
+  --violet: #4f43c4;
+  --success: #175e3c;
+  --warning: #86400e;
+  --error: #a02e3e;
+  --error-fill: #b03545;
+  --cyan: #095b68;
+  --ring: #4f43c4;
+  --glow: color-mix(in oklab, #d9a441 18%, transparent);
+}
+
+.dark {
+  --bg: #0b0906;
+  --surface: #15110c;
+  --surface-2: #1f1912;
+  --border: #33291d;
+  --fg: #f3eee6;
+  --fg-muted: #a69c8c;
+  --accent: #e8b65a;
+  --accent-text: #e8b65a;
+  --accent-fg: #1a1206;
+  --violet: #a39af6;
+  --success: #6ccb97;
+  --warning: #f29a5c;
+  --error: #f08a80;
+  --error-fill: #c4404f;
+  --cyan: #7fc8d6;
+  --ring: #a39af6;
+  --glow: color-mix(in oklab, #e8b65a 13%, transparent);
+}
+
+/* ---------- Palettes ----------
+   Gold is the base above. Other palettes override the same tokens.
+   Light: [data-palette=x]. Dark: [data-palette=x].dark, and any always-dark block inside it. */
+[data-palette="nebula"] {
+  --bg: #f4f4f9;
+  --surface: #ffffff;
+  --surface-2: #ebebf3;
+  --border: #d9d9e6;
+  --fg: #15141f;
+  --fg-muted: #57566b;
+  --accent: #5b4be0;
+  --accent-text: #4a3ad0;
+  --accent-fg: #ffffff;
+  --violet: #0a5d6b;
+  --success: #17603c;
+  --warning: #87410e;
+  --error: #a02e3e;
+  --error-fill: #b03545;
+  --cyan: #0a5d6b;
+  --ring: #5b4be0;
+  --glow: color-mix(in oklab, #7b6bff 20%, transparent);
+}
+[data-palette="nebula"].dark,
+[data-palette="nebula"] .dark {
+  --bg: #08080f;
+  --surface: #11111b;
+  --surface-2: #191926;
+  --border: #2a2a3d;
+  --fg: #eeedf7;
+  --fg-muted: #9d9bb4;
+  --accent: #6d5cf6;
+  --accent-text: #b3a8ff;
+  --accent-fg: #ffffff;
+  --violet: #6fdcec;
+  --success: #6fd49b;
+  --warning: #f2b25c;
+  --error: #f58a94;
+  --error-fill: #c4404f;
+  --cyan: #6fdcec;
+  --ring: #6fdcec;
+  --glow: color-mix(in oklab, #7b6bff 20%, transparent);
+}
+
+[data-palette="aurora"] {
+  --bg: #f1f5f3;
+  --surface: #ffffff;
+  --surface-2: #e6ede9;
+  --border: #d2ddd8;
+  --fg: #0f1714;
+  --fg-muted: #4b5a53;
+  --accent: #2fbf8a;
+  --accent-text: #0f6141;
+  --accent-fg: #04140d;
+  --violet: #4f43c4;
+  --success: #17603c;
+  --warning: #87410e;
+  --error: #a02e3e;
+  --error-fill: #b03545;
+  --cyan: #095b68;
+  --ring: #4f43c4;
+  --glow: color-mix(in oklab, #2fbf8a 18%, transparent);
+}
+[data-palette="aurora"].dark,
+[data-palette="aurora"] .dark {
+  --bg: #040807;
+  --surface: #0b1311;
+  --surface-2: #111c19;
+  --border: #1f2f2a;
+  --fg: #eaf2ee;
+  --fg-muted: #93a69e;
+  --accent: #5be3b0;
+  --accent-text: #5be3b0;
+  --accent-fg: #04140d;
+  --violet: #b4b0ff;
+  --success: #8fd99a;
+  --warning: #f2b25c;
+  --error: #f58a8a;
+  --error-fill: #c4404f;
+  --cyan: #7fd0e0;
+  --ring: #b4b0ff;
+  --glow: color-mix(in oklab, #5be3b0 13%, transparent);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-violet: var(--violet);
+  --color-error-fill: var(--error-fill);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-cyan: var(--cyan);
+  --color-ring: var(--ring);
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers line up in tables and stats. */
+.tabular,
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+@layer components {
+  /* Large light headline: the type is the decoration. */
+  .jt-display {
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  /* Frosted panel used for floating chrome (nav, popovers over imagery). */
+  .jt-glass {
+    background: color-mix(in oklab, var(--surface) 72%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  }
+  /* Small section marker: a gold point and a sentence-case label. */
+  .jt-marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--fg-muted);
+  }
+  .jt-marker::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 10px 2px color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+}
+
+/* App canvas: one warm light source above the work, nothing else. */
+.jt-app-bg {
+  background:
+    radial-gradient(70% 45% at 50% -8%, var(--glow), transparent 70%),
+    var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* 2D network fallback: dashed edges drift when something is flowing. */
+@keyframes jt-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.jt-flow {
+  animation: jt-flow 1.2s linear infinite;
+}
+
+/* Links inside running text are underlined, so they don't rely on colour alone. */
+p a:not([class*="rounded"]) {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}

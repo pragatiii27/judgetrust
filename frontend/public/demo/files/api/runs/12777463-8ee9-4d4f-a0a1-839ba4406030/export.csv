@@ -1,0 +1,29 @@
+﻿case,prompt,expected,context,target_output,case_verdict,correctness_verdict,relevance_verdict,correctness_rationale,relevance_rationale,target_latency_ms,error
+1,What is the chemical symbol for sodium?,Na,,"The chemical symbol for sodium is **Na**.
+
+### Key Details:
+- **Origin**: It comes from the **Latin name** for sodium, *natrium* (pronounced ""nah-tree-um""). This is why it's ""Na"" (",pass,pass,pass,"The AI response correctly identifies the chemical symbol as ""Na"" and provides accurate additional context about its Latin origin, which aligns with the reference answer's core information.","The response directly states the chemical symbol for sodium as **Na** and provides supplementary context, which is relevant to the user's request without straying off-topic.",25527,
+2,How many sides does a hexagon have?,6,,"A **hexagon** has **6 sides**.  
+
+### Why?  
+- The term ""hexagon"" comes from **Greek**:  
+  - **""hexa-""** = six (from *hexa-* = *hexa* in Greek).  
+  - **""-gon""** = angle or side (from *gonia* = angle in Greek).  
+- Thus, ""hexagon"" literally means **""six-sided figure.""**  
+
+### Key Details:  
+- A hexagon is a **polygon** with **6",pass,pass,pass,"The AI response correctly states that a hexagon has 6 sides, matching the reference answer's core meaning. The explanation of the Greek origin is accurate and does not contradict the reference.","The response directly states 'A hexagon has 6 sides' and provides supporting explanation, which addresses the user's request about the number of sides.",12860,
+3,What is 15% of 80?,12,,"To find **15% of 80**, we can follow these steps:
+
+---",indeterminate,indeterminate,pass,,"The response directly calculates 15% of 80 and arrives at the correct answer of 12, addressing the user's request without deviation.",12802,
+4,Which planet in our solar system is closest to the Sun?,Mercury,,"The **planet closest to the Sun in our solar system is Mercury**.
+
+Here's why:
+- **Mercury** orbits the Sun at an average distance of about **57.9 million kilometers (36 million miles)**.
+- It is the **innermost planet**, with no other celestial body (planet, moon, asteroid, etc.) closer to the Sun than it.
+- The order of",pass,pass,pass,"The AI's response correctly identifies Mercury as the closest planet to the Sun, matching the reference answer in meaning and providing accurate supporting details.","The response directly states Mercury as the closest planet to the Sun, provides supporting evidence (average distance, innermost position), and aligns with the reference answer without introducing unrelated content.",12740,
+5,What is the boiling point of water at sea level in degrees Celsius?,100 °C,,"The boiling point of water at sea level is **exactly 100 degrees Celsius (°C)** under standard atmospheric pressure (101.325 kPa or 1 atm). This is a well-established scientific value defined by the International Temperature Scale (ITS-90) and confirmed by precise measurements.  
+
+### Key details:
+- **Why 100°C?**  
+  At sea level, the atmospheric pressure is 101.325 kPa. Water molecules gain",pass,pass,pass,"The AI response correctly states the boiling point as 100 °C, with additional accurate details about standard atmospheric pressure and the International Temperature Scale, which do not contradict the reference answer.","The response directly states the boiling point is exactly 100°C under standard conditions, which directly addresses the user's request for the value in degrees Celsius at sea level.",12737,

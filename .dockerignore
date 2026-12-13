@@ -1,0 +1,17 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.tsbuildinfo
+backend/data
+backend/.env
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+Claude outputs
+_to_delete
+.git
+deploy/.env
+deploy/backups
+deploy/.previous-image

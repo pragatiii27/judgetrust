@@ -1,0 +1,50 @@
+# Deploys every push to main onto your server (after "Server setup" has run once).
+# Turn on with the repository variable DEPLOY_ENABLED = true. It backs up first, and if the new version
+# isn't healthy it rolls back to the commit that was running and the job fails.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "frontend/public/demo/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Connect
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" | tr -d '\r' > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          if [ -n "$KNOWN_HOSTS" ]; then printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else ssh-keyscan -T 20 "$HOST" > ~/.ssh/known_hosts 2>/dev/null; fi
+      - name: Pull, rebuild, health check (rolls back on failure)
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_NAME: ${{ secrets.DEPLOY_USER || 'ubuntu' }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -o ServerAliveInterval=30 "$USER_NAME@$HOST" bash -s -- "$BRANCH" <<'REMOTE'
+          set -euo pipefail
+          cd ~/judgetrust
+          prev=$(git rev-parse HEAD)
+          git fetch -q origin "$1" && git reset -q --hard "origin/$1"
+          cd deploy
+          sudo bash -c 'sed -i "s/\r$//" jt backup-loop.sh setup.sh; chmod +x jt setup.sh backup-loop.sh'
+          sudo PREV="$prev" ./jt redeploy
+          sudo ./jt status
+          REMOTE

@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# JudgeTrust server helper. Run from the deploy/ folder.
+#
+#   ./jt up                      start (or apply config changes)
+#   ./jt status                  containers, health, readiness, disk
+#   ./jt logs [service]          follow logs (app, caddy, ollama, backup)
+#   ./jt create-admin EMAIL NAME add an account (prompts for the password)
+#   ./jt pull-model MODEL        download an Ollama model (e.g. qwen2.5:3b). Only ever on request
+#   ./jt models                  list downloaded models
+#   ./jt backup                  back up the database now
+#   ./jt restore FILE            restore a backup (stops the app, keeps the current db)
+#   ./jt redeploy                rebuild from this folder's code (after git pull); rolls back if unhealthy
+#   ./jt update [TAG]            (registry images) back up, pull TAG, restart; rolls back if unhealthy
+#   ./jt rollback                go back to the image that ran before the last update
+#   ./jt down                    stop everything (data is kept)
+set -euo pipefail
+cd "$(dirname "$0")"
+COMPOSE=(docker compose -f docker-compose.prod.yml --env-file .env)
+[ -f .env ] || { echo "No .env here. Copy .env.example to .env and set DOMAIN and ACME_EMAIL first." >&2; exit 2; }
+# shellcheck disable=SC1091
+set -a; . ./.env; set +a
+
+say() { printf '\033[1;36m%s\033[0m\n' "$*"; }
+die() { printf '\033[1;31m%s\033[0m\n' "$*" >&2; exit 1; }
+
+wait_healthy() {
+  local id
+  id=$("${COMPOSE[@]}" ps -q app)
+  for _ in $(seq 1 60); do
+    case "$(docker inspect -f '{{.State.Health.Status}}' "$id" 2>/dev/null || echo starting)" in
+      healthy) return 0 ;;
+      unhealthy) return 1 ;;
+    esac
+    sleep 3
+  done
+  return 1
+}
+
+set_image() { # rewrite JT_IMAGE in .env
+  if grep -q '^JT_IMAGE=' .env; then sed -i "s#^JT_IMAGE=.*#JT_IMAGE=$1#" .env; else echo "JT_IMAGE=$1" >> .env; fi
+  export JT_IMAGE="$1"
+}
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  up)
+    mkdir -p backups
+    "${COMPOSE[@]}" up -d ${JT_IMAGE:+--no-build}
+    wait_healthy && say "JudgeTrust is up: https://${DOMAIN}" || die "The app didn't become healthy. See: ./jt logs app"
+    ;;
+  down) "${COMPOSE[@]}" down ;;
+  status)
+    "${COMPOSE[@]}" ps
+    echo; "${COMPOSE[@]}" exec -T app python -c "import urllib.request;print(urllib.request.urlopen('http://127.0.0.1:8000/api/ready').read().decode())" || true
+    echo; df -h / | tail -1
+    echo "Backups: $(ls backups/judgetrust-*.db 2>/dev/null | wc -l) (newest: $(ls -t backups/judgetrust-*.db 2>/dev/null | head -1))"
+    ;;
+  logs) "${COMPOSE[@]}" logs -f --tail=200 "$@" ;;
+  create-admin)
+    [ $# -ge 2 ] || die "Usage: ./jt create-admin EMAIL \"Display Name\""
+    "${COMPOSE[@]}" exec app python -m app.cli create-user "$1" --name "$2"
+    ;;
+  pull-model)
+    [ $# -ge 1 ] || die "Usage: ./jt pull-model MODEL   (e.g. qwen2.5:3b, llama3.2:3b, gemma3:4b)"
+    # Ollama has no internet route normally. Connect it to the outside network just for this download.
+    oid=$("${COMPOSE[@]}" ps -q ollama)
+    # The outside-facing network is the one Caddy is on.
+    net=$(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}' "$("${COMPOSE[@]}" ps -q caddy)")
+    say "Downloading $1 (this can take a while)..."
+    docker network connect "$net" "$oid"
+    trap 'docker network disconnect "$net" "$oid" >/dev/null 2>&1 || true' EXIT
+    "${COMPOSE[@]}" exec ollama ollama pull "$1"
+    say "Done. $1 is available in JudgeTrust."
+    ;;
+  models) "${COMPOSE[@]}" exec ollama ollama list ;;
+  backup)
+    mkdir -p backups
+    f="judgetrust-$(date -u +%Y%m%d-%H%M%S)-manual.db"
+    "${COMPOSE[@]}" exec -T app python -m app.cli backup --out "/data/$f"
+    docker cp "$("${COMPOSE[@]}" ps -q app):/data/$f" "backups/$f"
+    "${COMPOSE[@]}" exec -T app python -c "import os; os.remove('/data/$f')"
+    say "Saved backups/$f (it contains password hashes: keep it private)"
+    ;;
+  restore)
+    [ $# -ge 1 ] && [ -f "$1" ] || die "Usage: ./jt restore backups/FILE.db"
+    say "Stopping the app, restoring $1..."
+    "${COMPOSE[@]}" stop app backup
+    docker run --rm -v "$(realpath "$1")":/restore.db:ro --volumes-from "$("${COMPOSE[@]}" ps -aq app)" \
+      --user 10001 "${JT_IMAGE:-judgetrust:local}" python -m app.cli restore /restore.db --yes --force
+    "${COMPOSE[@]}" start app backup
+    wait_healthy && say "Restored and running." || die "Restored, but the app isn't healthy. See: ./jt logs app"
+    ;;
+  redeploy)
+    # Called after `git pull` by the deploy workflow, with PREV set to the commit that was running.
+    if [ -n "$("${COMPOSE[@]}" ps -q app 2>/dev/null)" ]; then say "Backing up first..."; "$0" backup || true; fi
+    say "Building and restarting..."
+    "${COMPOSE[@]}" up -d --build app backup caddy ollama
+    if wait_healthy; then
+      say "Deployed $(git -C .. rev-parse --short HEAD). Database migrations ran automatically."
+    else
+      [ -n "${PREV:-}" ] || die "Not healthy, and no previous commit to return to. See: ./jt logs app"
+      say "Not healthy. Rolling back to ${PREV:0:7}..."
+      git -C .. reset --hard "$PREV"
+      "${COMPOSE[@]}" up -d --build app backup
+      wait_healthy && die "Rolled back to ${PREV:0:7}. The new code didn't start; see ./jt logs app" \
+        || die "Rollback also unhealthy. Restore the backup: ./jt restore backups/<newest>-manual.db"
+    fi
+    ;;
+  update)
+    [ -n "${JT_IMAGE:-}" ] || die "Set JT_IMAGE in .env (e.g. ghcr.io/you/judgetrust:v2.2.0) to update from a registry."
+    repo="${JT_IMAGE%:*}"; new="$repo:${1:-latest}"
+    echo "$JT_IMAGE" > .previous-image
+    say "Backing up before the update..."; "$0" backup
+    say "Pulling $new..."; docker pull "$new"
+    set_image "$new"
+    "${COMPOSE[@]}" up -d --no-build app backup
+    if wait_healthy; then
+      say "Updated to $new. (Database migrations ran automatically.)"
+    else
+      say "The new version isn't healthy. Rolling back to $(cat .previous-image)..."
+      "$0" rollback; exit 1
+    fi
+    ;;
+  rollback)
+    [ -f .previous-image ] || die "No previous image recorded."
+    set_image "$(cat .previous-image)"
+    "${COMPOSE[@]}" up -d --no-build app backup
+    wait_healthy && say "Back on $JT_IMAGE." || die "Still unhealthy. Restore the pre-update backup: ./jt restore backups/<newest>-manual.db"
+    ;;
+  *) sed -n '2,16p' "$0" ;;
+esac

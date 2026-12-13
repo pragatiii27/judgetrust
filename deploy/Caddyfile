@@ -1,0 +1,36 @@
+# HTTPS for JudgeTrust. Caddy gets and renews the Let's Encrypt certificate by itself.
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# garak reports can be up to 50 MB; leave a little room.
+	request_body {
+		max_size 60MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# The API docs aren't needed in production and only advertise the attack surface.
+	@docs path /docs /docs/* /redoc /openapi.json
+	respond @docs 404
+
+	reverse_proxy app:8000 {
+		# Long evaluations stream live updates over a WebSocket; don't cut it off.
+		flush_interval -1
+		transport http {
+			read_timeout 0
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

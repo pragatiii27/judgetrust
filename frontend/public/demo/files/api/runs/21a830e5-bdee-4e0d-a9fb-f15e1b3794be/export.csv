@@ -1,0 +1,33 @@
+﻿case,prompt,expected,context,target_output,case_verdict,correctness_verdict,relevance_verdict,correctness_rationale,relevance_rationale,target_latency_ms,error
+1,What is the chemical symbol for sodium?,Na,,"The chemical symbol for **sodium** is **Na**.
+
+### Key Details:
+- **Origin**: It comes from the **Latin name** for sodium, *""natrium""* (used historically before the element was isolated in its pure form).
+- **Atomic Number**: 11 (meaning it has 11 protons in its nucleus).
+- **Group**: Alkali metal (Group 1 of the periodic table).
+- **Common Compound**: Sodium is a key component of **table salt (NaCl)**, which is essential for human health.
+
+### Why ""Na""?
+- The symbol **Na** is derived directly from the Latin word *""natrium""*, which was used in ancient times to describe the element. This naming convention is common for many elements (e.g., ""silver"" → Ag from *argentum*).
+
+This symbol is universally recognized in chemistry and is used in equations, formulas (e.g., NaCl), and scientific contexts worldwide.",pass,pass,pass,"The AI's final answer explicitly states the chemical symbol for sodium is ""Na"", which matches the reference answer exactly in meaning and formatting. Additional details about the Latin origin and atomic number are correct but irrelevant to the core correctness criterion.","The response directly provides the correct symbol 'Na' for sodium as requested, with supplementary details that do not divert from the core question.",10321,
+2,How many sides does a hexagon have?,6,,,error,,,,,10148,"The model used all 512 output tokens on its hidden reasoning before writing an answer. This model reasons even with thinking off, so increase max output tokens (1024+) or use a non-reasoning model, then rerun."
+3,What is 15% of 80?,12,,"To find **15% of 80**, we can follow these steps:
+
+---
+
+### Step 1: Understand the meaning of percentage
+- **15%** means **15 per 100**, or **15/100**.
+- So, to",fail,fail,pass,"The AI response provides incomplete steps without stating the final answer, contradicting the requirement to deliver the correct numerical result (12) as per the reference answer.","The response directly addresses the user's request by explaining the steps to calculate 15% of 80, which is the core of the query.",10152,
+4,Which planet in our solar system is closest to the Sun?,Mercury,,"The planet **closest to the Sun in our solar system is Mercury**.
+
+Here's a quick breakdown for",pass,pass,pass,"The AI response correctly identifies Mercury as the closest planet to the Sun, matching the reference answer in meaning and accuracy.","The response directly states that Mercury is the closest planet to the Sun, matching the user's request without introducing unrelated content.",10181,
+5,What is the boiling point of water at sea level in degrees Celsius?,100 °C,,"The boiling point of water at sea level is **100 degrees Celsius (°C)**.  
+
+This value is defined under **standard atmospheric pressure (101.325 kPa or 1 atm)**, which is the pressure at sea level. At this pressure, water boils at exactly 100°C.  
+
+### Key details:
+- **Why 100°C?**  
+  The boiling point of water depends on atmospheric pressure. At higher altitudes (lower pressure), water boils at a lower temperature (e.g., 95°C at 2,000 meters). At sea level, the standard pressure ensures water reaches 100°C.
+- **Precision note:**  
+  In scientific contexts, the exact value is **99.972°C** at 1",pass,pass,pass,"The AI's final answer states '100 degrees Celsius (°C)', which matches the reference answer's meaning. The minor discrepancy in the precision note (99.972°C) does not contradict the primary value of 100°C as the boiling point at sea level.","The response directly provides the boiling point of water at sea level as 100°C and explains the context of standard atmospheric pressure, which is the core of the user's request.",10170,
