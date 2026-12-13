@@ -1,16 +1,98 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" width="96" alt="JudgeTrust logo" />
+
 # JudgeTrust
 
-**Don't just evaluate AI. Know whether your evaluation can be trusted.**
+### Evaluate AI. Evaluate the evaluator.
 
-JudgeTrust is a local-first platform for evaluating LLMs *and* the LLM judges that grade them.
-Models run on your machine through [Ollama](https://ollama.com). No paid APIs.
+**A local-first platform for testing LLMs, and for checking whether the LLM judge that grades them can be trusted.**
 
-> **Version 2.3.0.** Evaluations, the Judge Reliability Lab, model comparison, security testing,
-> adaptive testing, judge-bias tests and reports, all with real local models. Plus API tokens, a CI
-> command-line tool with quality gates, one-port production mode, Docker, backup/restore,
-> team labelling with human-vs-human agreement, an activity log, a dataset editor and PDF reports.
-> Docs: [demo site](docs/DEMO-SITE.md) · [deployment](docs/DEPLOYMENT.md) · [architecture](docs/ARCHITECTURE.md) · [metrics](docs/METRICS.md) · [security](docs/SECURITY.md) ·
-> [troubleshooting](docs/TROUBLESHOOTING.md) · [checklist](docs/CHECKLIST.md) · [changelog](CHANGELOG.md)
+[![Live demo](https://img.shields.io/badge/Live_demo-judgetrust.vercel.app-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://judgetrust.vercel.app/)
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-TypeScript-61DAFB?logo=react&logoColor=black)
+![Ollama](https://img.shields.io/badge/Runs_on-Ollama-000000?logo=ollama&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![Version](https://img.shields.io/badge/version-2.3.0-8B5CF6)
+
+**[🌐 Open the live demo](https://judgetrust.vercel.app/)** · [Quick start](#quick-start-windows) · [How the judge is checked](#checking-the-judge-reliability-lab) · [Docs](docs/)
+
+<img src="docs/images/landing.jpg" alt="JudgeTrust landing page" width="900" />
+
+</div>
+
+---
+
+## Why JudgeTrust?
+
+Teams now use one LLM to grade another ("LLM-as-a-judge"). It's fast and cheap. But if the judge is wrong,
+every score built on it is wrong too, and nobody notices.
+
+JudgeTrust checks both sides:
+
+1. **Evaluate the model.** Run your test cases through a local model and have a judge model grade every answer.
+2. **Evaluate the judge.** People label the same answers *blind*. JudgeTrust then measures how often the judge
+   agrees with them, where it's too lenient or too strict, and how sure we can be about that.
+
+Every number comes with its sample size and a 95% interval. When there isn't enough data, it says so
+instead of showing a nice-looking number.
+
+## Features
+
+| | |
+|---|---|
+| 🧪 **Evaluations** | Run datasets through any local Ollama model, graded by a judge model on the criteria you pick. |
+| ⚖️ **Judge Reliability Lab** | Blind human labelling, false pass rate, Cohen's kappa, confusion matrix, calibration and bias, all with intervals. |
+| 🎭 **Judge bias tests** | Does the judge reward long answers? Does it prefer whichever answer comes first? |
+| 🛡️ **Security testing** | 24 reproducible attacks: prompt injection, system prompt leaks, data exfiltration, jailbreaks. Imports garak and Promptfoo results too. |
+| 📊 **Model comparison** | 2–4 models on the same cases, head to head, with fairness checks. |
+| 🔁 **Adaptive testing** | Mutates questions to find more failures with the same budget of model calls. |
+| 👥 **Team labelling** | Teammates label too, so you can measure human-vs-human agreement. Every action goes in an activity log. |
+| 🚦 **CI quality gates** | API tokens and a zero-dependency CLI. Fail a build when quality drops (with McNemar's test, not a guess). |
+| 📄 **Reports** | Markdown, HTML and PDF reports, each with a limitations section. |
+| 🔒 **Private by design** | Runs fully on your machine. No paid APIs, no tracking, hashed passwords, never auto-downloads models. |
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/overview.jpg" alt="Workspace overview" /><p align="center"><b>Workspace overview</b></p></td>
+<td width="50%"><img src="docs/images/run.jpg" alt="Evaluation run" /><p align="center"><b>An evaluation run, with intervals</b></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/security.jpg" alt="Security testing" /><p align="center"><b>Security testing</b></p></td>
+<td width="50%"><img src="docs/images/landing.jpg" alt="Landing page" /><p align="center"><b>Landing page</b></p></td>
+</tr>
+</table>
+
+## Tech stack
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, Framer Motion, React Three Fiber, TanStack Query, Zustand
+- **Backend:** FastAPI, SQLAlchemy, Alembic, SQLite
+- **Models:** Ollama (CPU is enough, no GPU needed)
+- **Quality:** pytest, Vitest, Playwright, ruff, GitHub Actions CI
+- **Deploy:** Docker, Caddy (HTTPS), Vercel (live demo)
+
+## How it works
+
+```text
+Dataset ──► Target model (Ollama) ──► Answers ──► Judge model ──► Verdicts
+                                                     │
+                     People label the same answers blind
+                                                     │
+                                                     ▼
+                Judge reliability: agreement, kappa, false pass rate,
+                bias and calibration, each with a 95% interval
+```
+
+Runs go in two phases: all answers first, then all judging, so the two models don't keep swapping in and
+out of memory on a CPU.
+
+---
+
+# Full guide
 
 ## Requirements
 
@@ -70,10 +152,10 @@ and gives it a permanent public `https://<your-pc>.<tailnet>.ts.net` link throug
 Real evaluations with your own models; the link works while the window is open. Sign-up is closed while
 shared, so only accounts you create (`python -m app.cli create-user`) can log in.
 
-### Public demo for your portfolio
+### Live demo
 
-A free, always-on, read-only demo on Vercel with your real recorded results: see
-**[docs/DEMO-SITE.md](docs/DEMO-SITE.md)**.
+The live site at **[judgetrust.vercel.app](https://judgetrust.vercel.app/)** shows real recorded results.
+To host your own copy, see **[docs/DEMO-SITE.md](docs/DEMO-SITE.md)**.
 
 ### Deploying to a server
 
